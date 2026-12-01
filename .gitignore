@@ -1,0 +1,7 @@
+.env*
+*.png
+*.jpg
+*.log
+node_modules
+.claude/settings.local.json
+findings*.txt

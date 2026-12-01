@@ -1,0 +1,11 @@
+{
+  "name": "bugs-agent",
+  "owner": { "name": "CRM QA" },
+  "plugins": [
+    {
+      "name": "bugs-agent",
+      "source": "./",
+      "description": "Bug verification agent for the CRM QA team."
+    }
+  ]
+}

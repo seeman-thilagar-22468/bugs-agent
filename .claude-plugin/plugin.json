@@ -1,0 +1,7 @@
+{
+  "name": "bugs-agent",
+  "description": "Re-tests Zoho CRM bugs in a CRM test instance and sends the result to the Bugs Verification app.",
+  "version": "0.1.0",
+  "skills": "./.claude/skills",
+  "commands": "./.claude/commands"
+}

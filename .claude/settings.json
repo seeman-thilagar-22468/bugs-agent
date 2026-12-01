@@ -1,0 +1,20 @@
+{
+  "enableAllProjectMcpServers": true,
+  "permissions": {
+    "allow": [
+      "mcp__qa-agent-1",
+      "mcp__qa-agent-2",
+      "Bash(curl -sS -X POST https://*.catalystserverless.in/*)",
+      "Bash(mkdir -p ~/.cache/bugs-agent/shots)",
+      "Bash(rm ~/.cache/bugs-agent/shots/*)",
+      "Read(~/.cache/bugs-agent/shots/*)"
+    ],
+    "deny": [
+      "Read(**/.env*)",
+      "Read(~/.ssh/**)",
+      "Read(~/.catalyst-result-secret)",
+      "Bash(rm -rf *)",
+      "Bash(sudo *)"
+    ]
+  }
+}
