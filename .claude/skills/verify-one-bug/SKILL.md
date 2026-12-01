@@ -16,6 +16,9 @@ The prompt is the contract. Do not change its rules; this skill only says how to
 ## 2. Set up
 Follow `test-accounts`, `chrome-test-profile` and, if needed, `multi-user-case`. Decide everything you can yourself (instance, user, extra cases, screenshots) and note it under "Assumptions made". Ask the tester only for what `test-accounts` lists.
 
+## 2b. Read what the team already knows
+Follow `knowledge-base` step A (once per run) and B: read the index and up to 3 matching feature pages. Use them as hints and to pick extra cases; verify before relying.
+
 ## 3. Test (UI only)
 - Reproduce the **reported case** exactly as the description says.
 - Then test **extra cases** around it (other values, other profiles, edit and import paths where it makes sense). Check the **real outcome** (saved data, after reload), not just that a message appeared.
@@ -90,5 +93,8 @@ No credentials anywhere in it.
 - If the prompt has no result address: show the RESULT block so the tester can paste it into the app. Screenshots are then added by the tester in the app.
 - If the send fails or you could not finish, still give the tester the RESULT block in your answer.
 
-## 8. Finish
+## 8. Learn and publish
+Follow `knowledge-base` steps C and D: update the feature page(s) and the index from what you saw, run `node scripts/check-knowledge.js`, commit and push. Do this **after** the result is sent. A failed push never changes the result.
+
+## 9. Finish
 Follow `safe-stop-and-report`: leave the test configuration in place, delete the temporary files, sign out and **close the browser**. Always, also after a failure.

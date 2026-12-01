@@ -12,14 +12,34 @@
       "Read(~/.cache/bugs-agent/**)",
       "Write(~/.cache/bugs-agent/**)",
       "Edit(~/.cache/bugs-agent/**)",
-      "Bash(curl -sS *catalystserverless.in*)"
+      "Bash(curl -sS *catalystserverless.in*)",
+      "Write(knowledge/**)",
+      "Edit(knowledge/**)",
+      "Read(knowledge/**)",
+      "Bash(git pull --rebase --autostash)",
+      "Bash(git add knowledge)",
+      "Bash(git commit -m *)",
+      "Bash(git push)",
+      "Bash(git status*)",
+      "Bash(git diff*)",
+      "Bash(git log*)",
+      "Bash(git checkout origin/main -- knowledge/*)",
+      "Bash(git rebase --abort)",
+      "Bash(node scripts/check-knowledge.js)"
     ],
     "deny": [
       "Read(**/.env*)",
       "Read(~/.ssh/**)",
       "Read(~/.catalyst-result-secret)",
       "Bash(rm -rf *)",
-      "Bash(sudo *)"
+      "Bash(sudo *)",
+      "Bash(git push --force*)",
+      "Bash(git push -f*)",
+      "Bash(git push origin *)",
+      "Bash(git push * --force*)",
+      "Bash(git reset --hard*)",
+      "Bash(git add -A*)",
+      "Bash(git add .*)"
     ]
   }
 }

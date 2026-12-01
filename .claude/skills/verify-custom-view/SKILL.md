@@ -19,15 +19,15 @@ The app address is in `app.json` (`apiBase`). The agent key is the environment v
 - 404 "View not found": say so and stop. 400 about several shared views: ask for the view id (one question). Empty queue: say "no Waiting bugs in this view" and stop.
 - Tell the tester in one line: which view, and how many bugs you will do (the smaller of `total`, the maximum asked, default 10).
 
-## 2. Accounts, once
-Follow `test-accounts` once for the whole run. Reuse the accounts for every bug.
+## 2. Accounts and knowledge, once
+Follow `test-accounts` once for the whole run. Reuse the accounts for every bug. Run `knowledge-base` step A once (pull the team's latest notes).
 
 ## 3. For each bug in order
 1. **Claim:** `curl -sS -X POST "<apiBase>/agent/claim?id=<id>" -H "X-Agent-Key: $BUGS_AGENT_KEY"` returns `{ bug, prompt }`.
    - 409 (not Waiting any more): someone else took it. Skip it and go on.
    - From now on the bug is In progress. **You must end it with a result** (even `Could not verify`) so it does not stay In progress.
-2. **Verify:** treat the returned `prompt` exactly as if the tester had pasted it into `/verify`: follow `verify-one-bug` (it uses `chrome-test-profile`, `multi-user-case` and `safe-stop-and-report`), and send the result to the address in that prompt.
-3. **Close down after every bug:** leave the test configuration in place, sign out, close the browser (`safe-stop-and-report`). The next bug starts with a clean window.
+2. **Verify:** (read the matching knowledge pages first, `knowledge-base` step B) treat the returned `prompt` exactly as if the tester had pasted it into `/verify`: follow `verify-one-bug` (it uses `chrome-test-profile`, `multi-user-case` and `safe-stop-and-report`), and send the result to the address in that prompt.
+3. **Learn and publish after every bug** (`knowledge-base` steps C and D), then **close down:** leave the test configuration in place, sign out, close the browser (`safe-stop-and-report`). The next bug starts with a clean window.
 4. Write one line for the summary: bug id, result, number of screenshots, "sent" or "NOT sent", and a short reason.
 
 ## 4. Stop early when
