@@ -24,15 +24,15 @@ The tester gives you a prompt copied from the app (Mode A). It holds the bug, th
 5. Skill `verify-one-bug`: test, take screenshots of the verified case, write the RESULT block, send it.
 6. Skill `safe-stop-and-report`: undo changes, sign out, **close the browser (always)**, tell the tester what happened.
 
-Mode B (`/verify-view`, a queue from a custom view) is not built yet.
+Mode B (`/verify-view <view name or id>`): skill `verify-custom-view` fetches the Waiting bugs of a custom view with the agent key (`BUGS_AGENT_KEY`, app address in `app.json`), claims them one by one and runs this same flow for each, closing the browser after every bug.
 
 ## Work on your own
-The tester starts a run and comes back to a finished result. **Ask or stop only for:** the password (when you do not have it), an OTP / captcha / "verify it's you" step, and the hard rules above. Decide everything else yourself and list it under "Assumptions made". When blocked, finish what you can, give `Could not verify` with the exact reason, send it, and close down. Never wait for the tester on a normal choice.
+The tester starts a run and comes back to a finished result. **Ask or stop only for:** the password (when you do not have it), a missing or rejected `BUGS_AGENT_KEY` in Mode B, an OTP / captcha / "verify it's you" step, and the hard rules above. Decide everything else yourself and list it under "Assumptions made". When blocked, finish what you can, give `Could not verify` with the exact reason, send it, and close down. Never wait for the tester on a normal choice.
 
 ## Tools
 
 - Browser: the Playwright tools of the MCP servers `qa-agent-1` (User A), `qa-agent-2` (User B) and `qa-agent-3` (User C, rare). Each one is a separate Chrome profile kept apart from the tester's own Chrome. Start them with `node scripts/browser.js start N` and close them with `stop N`. Use 2 and 3 only for extra users.
-- Sending the result: `curl` to the result address from the prompt. Nothing else is allowed over the network from the shell.
+- Sending the result: `curl` to the result address from the prompt. In Mode B also `curl` to the app address in `app.json`, with the key only as `-H "X-Agent-Key: $BUGS_AGENT_KEY"`. Nothing else is allowed over the network from the shell.
 
 ## About the tester
 

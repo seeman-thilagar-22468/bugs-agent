@@ -6,13 +6,13 @@
       "mcp__qa-agent-2",
       "mcp__qa-agent-3",
       "Bash(node scripts/browser.js *)",
-      "Bash(curl -sS -X POST https://*.catalystserverless.in/*)",
       "Bash(mkdir -p ~/.cache/bugs-agent/shots)",
       "Bash(rm ~/.cache/bugs-agent/shots/*)",
       "Bash(rm ~/.cache/bugs-agent/findings.txt)",
       "Read(~/.cache/bugs-agent/**)",
       "Write(~/.cache/bugs-agent/**)",
-      "Edit(~/.cache/bugs-agent/**)"
+      "Edit(~/.cache/bugs-agent/**)",
+      "Bash(curl -sS *catalystserverless.in*)"
     ],
     "deny": [
       "Read(**/.env*)",
