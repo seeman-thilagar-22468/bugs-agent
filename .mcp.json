@@ -3,19 +3,40 @@
     "qa-agent-1": {
       "command": "npx",
       "args": [
-        "-y", "@playwright/mcp@latest",
-        "--browser", "chrome",
-        "--user-data-dir", "${HOME}/.cache/bugs-agent/qa-agent-1",
-        "--output-dir", "${HOME}/.cache/bugs-agent/shots"
+        "-y",
+        "@playwright/mcp@latest",
+        "--browser",
+        "chrome",
+        "--cdp-endpoint",
+        "http://127.0.0.1:9333",
+        "--output-dir",
+        "${HOME}/.cache/bugs-agent/shots"
       ]
     },
     "qa-agent-2": {
       "command": "npx",
       "args": [
-        "-y", "@playwright/mcp@latest",
-        "--browser", "chrome",
-        "--user-data-dir", "${HOME}/.cache/bugs-agent/qa-agent-2",
-        "--output-dir", "${HOME}/.cache/bugs-agent/shots"
+        "-y",
+        "@playwright/mcp@latest",
+        "--browser",
+        "chrome",
+        "--cdp-endpoint",
+        "http://127.0.0.1:9334",
+        "--output-dir",
+        "${HOME}/.cache/bugs-agent/shots"
+      ]
+    },
+    "qa-agent-3": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@playwright/mcp@latest",
+        "--browser",
+        "chrome",
+        "--cdp-endpoint",
+        "http://127.0.0.1:9335",
+        "--output-dir",
+        "${HOME}/.cache/bugs-agent/shots"
       ]
     }
   }

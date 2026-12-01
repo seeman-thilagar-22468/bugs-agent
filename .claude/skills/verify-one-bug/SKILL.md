@@ -14,7 +14,7 @@ The prompt is the contract. Do not change its rules; this skill only says how to
 - Note the **result address and key** if the prompt has a "Sending the result" part. Keep them out of the findings.
 
 ## 2. Set up
-Follow `test-accounts`, `chrome-test-profile` and, if needed, `multi-user-case`.
+Follow `test-accounts`, `chrome-test-profile` and, if needed, `multi-user-case`. Decide everything you can yourself (instance, user, extra cases, screenshots) and note it under "Assumptions made". Ask the tester only for what `test-accounts` lists.
 
 ## 3. Test (UI only)
 - Reproduce the **reported case** exactly as the description says.
@@ -77,18 +77,18 @@ END RESULT
 No credentials anywhere in it.
 
 ## 7. Send
-- If the prompt has a result address: send **one** `multipart/form-data` call with `curl`, to that address only. Put the findings in a file first (no secrets), then:
+- If the prompt has a result address: send **one** `multipart/form-data` call with `curl`, to that address only. Put the findings in `~/.cache/bugs-agent/findings.txt` first (no secrets), then:
   ```
   curl -sS -X POST "<result address>" \
     --form-string "ref=<ref>" --form-string "key=<key>" \
     --form-string "result=<one of the four>" \
-    --form "findings=<findings.txt" \
+    --form "findings=<$HOME/.cache/bugs-agent/findings.txt" \
     -F "screenshot=@<shot1.png>" -F "screenshot=@<shot2.png>"
   ```
   Use `--form-string` for ref, key and result. Without screenshots, leave out the `-F screenshot` parts.
 - `{"ok":true,"screenshots":N}` means it worked. Any error: tell the tester the exact message; do not retry more than once.
 - If the prompt has no result address: show the RESULT block so the tester can paste it into the app. Screenshots are then added by the tester in the app.
-- Delete the temporary findings and screenshot files afterwards.
+- If the send fails or you could not finish, still give the tester the RESULT block in your answer.
 
 ## 8. Finish
-Follow `safe-stop-and-report`.
+Follow `safe-stop-and-report`: undo changes, delete temporary files, sign out and **close the browser**. Always, also after a failure.
