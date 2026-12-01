@@ -14,6 +14,7 @@ const MAX_BYTES = 200 * 1024;
 const ALLOWED_DOMAINS = Object.freeze(["zoho.com", "localzoho.com", "zohocorp.com"]);
 
 const LINE_RULES = Object.freeze([
+  { rule: "unresolved merge conflict marker", test: (line) => /^(<{7}|>{7})(\s|$)/.test(line) },
   { rule: "email address", test: (line) => /[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}/.test(line) },
   { rule: "password, secret or key with a value", test: (line) => /\b(pass(word|wd)?|pwd|secret|token|api[-_ ]?key|agent[-_ ]?key)\b["']?\s*[:=]\s*["']?[^\s"'|]{3,}/i.test(line) },
   { rule: "agent key (ak_...)", test: (line) => /\bak_[A-Za-z0-9_-]{8,}/.test(line) },

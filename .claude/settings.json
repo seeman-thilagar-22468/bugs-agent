@@ -23,9 +23,9 @@
       "Bash(git status*)",
       "Bash(git diff*)",
       "Bash(git log*)",
-      "Bash(git checkout origin/main -- knowledge/*)",
       "Bash(git rebase --abort)",
-      "Bash(node scripts/check-knowledge.js)"
+      "Bash(node scripts/check-knowledge.js)",
+      "Bash(GIT_EDITOR=true git rebase --continue)"
     ],
     "deny": [
       "Read(**/.env*)",

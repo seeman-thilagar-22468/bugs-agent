@@ -66,3 +66,8 @@ test("only knowledge markdown files may be committed", () => {
     assert.equal(checkPaths([bad]).length, 1, bad);
   }
 });
+
+test("an unresolved merge conflict is refused", () => {
+  assert.ok(rules("a\n<<<<<<< HEAD\nb\n=======\nc\n>>>>>>> abc123 (knowledge: x)\nd").includes("unresolved merge conflict marker"));
+  assert.deepEqual(rules("Title\n=======\ntext"), [], "a Markdown heading underline is not a conflict");
+});

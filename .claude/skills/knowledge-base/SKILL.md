@@ -33,7 +33,7 @@ Keep short private notes of what you learn: the menu path or button location, st
 3. **Check:** `node scripts/check-knowledge.js` must say `clean`. If it lists problems, remove them from the notes and run it again. If it still fails, **do not push**; tell the tester.
 4. **Commit:** `git add knowledge` then `git commit -m "knowledge: <feature> from <bug id>"`. Only `knowledge/` is ever committed.
 5. **Push:** `git pull --rebase --autostash`, then `git push`.
-   - **Conflict in the pull:** run `git rebase --abort`, take the team's version of the conflicting page with `git checkout origin/main -- <that page>`, redo your edit on top of it, check again, commit and push once more.
+   - **Conflict** (the pull or rebase stops with `CONFLICT` in a page; this happens when two testers add a history row at the same spot): open the page, **keep both sides' facts** (a table keeps both rows, text keeps both observations, fix duplicates), remove every `<<<<<<<`, `=======` and `>>>>>>>` line, run `node scripts/check-knowledge.js` (it refuses leftover markers), `git add knowledge`, then `GIT_EDITOR=true git rebase --continue`, then `git push`. If you are not sure how to merge, run `git rebase --abort`, leave the commit local and say so (step F); the next run retries.
    - **Push fails** (no network, no write access): keep the local commit and say in the summary "notes saved locally, not pushed". Step A2 retries next run. This never makes the verification fail.
    - Never force-push, never push another branch, never change files outside `knowledge/`.
 
