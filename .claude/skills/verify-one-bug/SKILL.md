@@ -20,7 +20,7 @@ Follow `test-accounts`, `chrome-test-profile` and, if needed, `multi-user-case`.
 - Reproduce the **reported case** exactly as the description says.
 - Then test **extra cases** around it (other values, other profiles, edit and import paths where it makes sense). Check the **real outcome** (saved data, after reload), not just that a message appeared.
 - If the prompt asks for a baseline, repeat the scenario on `crm.localzoho.com` and compare.
-- Write down every setting or record you create or change, so it can be undone.
+- Write down every setting or record you create or change (name and where), so it can be listed in the summary. Do not delete it afterwards.
 
 ## 4. Screenshots of the verified case
 - Take **1 to 3** screenshots of the **verified case from the description only**: the moment that proves the main result (for example the tagged lead with its Timeline entry). Not every extra check.
@@ -91,4 +91,4 @@ No credentials anywhere in it.
 - If the send fails or you could not finish, still give the tester the RESULT block in your answer.
 
 ## 8. Finish
-Follow `safe-stop-and-report`: undo changes, delete temporary files, sign out and **close the browser**. Always, also after a failure.
+Follow `safe-stop-and-report`: leave the test configuration in place, delete the temporary files, sign out and **close the browser**. Always, also after a failure.

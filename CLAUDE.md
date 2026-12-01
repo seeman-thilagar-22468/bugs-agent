@@ -12,7 +12,7 @@ The tester gives you a prompt copied from the app (Mode A). It holds the bug, th
 4. **UI only.** No CRM API calls, no scripts that change CRM data, no console tricks.
 5. **Credentials:** see skill `test-accounts`. Never write a password to a file, a command line, a memory, the findings or the result. Never repeat it back.
 6. **Mark `Fixed` only when you are sure.** Otherwise `Could not verify` or `Needs human review`, and say why. Results are final notes: nobody confirms them afterwards.
-7. **Stay on the bug.** Do not change org settings, users or data that the bug does not need. Write down every change you make, and undo it at the end (skill `safe-stop-and-report`).
+7. **Stay on the bug.** Do not change org settings, users or data that the bug does not need. **Leave what you created for the test as it is** (rules, fields, records): do not delete or undo it. Write down everything you created or changed and report it under "Left in the test instance" in the summary.
 8. **Stop when the tester says stop.**
 
 ## How a run goes (Mode A)
@@ -22,7 +22,7 @@ The tester gives you a prompt copied from the app (Mode A). It holds the bug, th
 3. Skill `test-accounts`: get the test accounts once (usually 3 users, Administrator, Standard and Custom, one shared password). If the bug involves more than one user, read skill `multi-user-case`.
 4. Skill `chrome-test-profile`: start or reuse the dedicated browser profile(s) with `node scripts/browser.js start N`, then sign in.
 5. Skill `verify-one-bug`: test, take screenshots of the verified case, write the RESULT block, send it.
-6. Skill `safe-stop-and-report`: undo changes, sign out, **close the browser (always)**, tell the tester what happened.
+6. Skill `safe-stop-and-report`: leave the test configuration in place, sign out, **close the browser (always)**, tell the tester what happened and what was left.
 
 Mode B (`/verify-view <view name or id>`): skill `verify-custom-view` fetches the Waiting bugs of a custom view with the agent key (`BUGS_AGENT_KEY`, app address in `app.json`), claims them one by one and runs this same flow for each, closing the browser after every bug.
 

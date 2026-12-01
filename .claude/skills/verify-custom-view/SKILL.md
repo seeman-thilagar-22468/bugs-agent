@@ -27,7 +27,7 @@ Follow `test-accounts` once for the whole run. Reuse the accounts for every bug.
    - 409 (not Waiting any more): someone else took it. Skip it and go on.
    - From now on the bug is In progress. **You must end it with a result** (even `Could not verify`) so it does not stay In progress.
 2. **Verify:** treat the returned `prompt` exactly as if the tester had pasted it into `/verify`: follow `verify-one-bug` (it uses `chrome-test-profile`, `multi-user-case` and `safe-stop-and-report`), and send the result to the address in that prompt.
-3. **Close down after every bug:** undo changes, sign out, close the browser (`safe-stop-and-report`). The next bug starts with a clean window.
+3. **Close down after every bug:** leave the test configuration in place, sign out, close the browser (`safe-stop-and-report`). The next bug starts with a clean window.
 4. Write one line for the summary: bug id, result, number of screenshots, "sent" or "NOT sent", and a short reason.
 
 ## 4. Stop early when
@@ -41,4 +41,4 @@ A table, nothing more:
 | Bug | Result | Screenshots | Sent | Note |
 |---|---|---|---|---|
 
-Then: how many were not done (and still Waiting), and anything left behind in the test instance. Never include the key, passwords or the result keys.
+Then: how many were not done (and still Waiting), and everything the agent left in the test instance (rules, records, settings it created). Never include the key, passwords or the result keys.
