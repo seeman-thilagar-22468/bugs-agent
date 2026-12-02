@@ -31,6 +31,7 @@ One-time: create an **agent key**.
    - Linux / Mac: add `export BUGS_AGENT_KEY=ak_...` to `~/.bashrc` or `~/.zshrc`.
    - Windows (Git Bash): run `setx BUGS_AGENT_KEY ak_...` in a terminal (not tested yet).
    Never put the key in a file in this repo.
+3. **Lost the key, or a new laptop?** The key cannot be shown again (the app keeps only a hash). On the **Agent** page click **Replace** on its row (twice, to confirm): you get a new key, the old one stops working, then update `BUGS_AGENT_KEY` and restart Claude Code.
 
 Each time: in the app, make a **custom view** of the bugs to run (for example Status is Waiting and Work item is ...). In Claude Code type `/verify-view <view name or id>` (add `max 3` to limit). The agent takes the Waiting bugs one by one, verifies each, sends the results, closes its browser after each bug and ends with a summary table.
 

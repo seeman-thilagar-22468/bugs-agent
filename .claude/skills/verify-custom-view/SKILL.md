@@ -10,7 +10,7 @@ The app address is in `app.json` (`apiBase`). The agent key is the environment v
 
 ## 0. Check the key (never print it)
 - Run `test -n "$BUGS_AGENT_KEY" && echo set || echo missing`. If `missing`: tell the tester to create a key on the app's **Agent** page, save it as `BUGS_AGENT_KEY` (README), restart Claude Code, and stop. This is one of the few reasons to stop.
-- Check it works: `curl -sS "<apiBase>/agent/ping" -H "X-Agent-Key: $BUGS_AGENT_KEY"` must answer `{"ok":true,...}`. A 401 means the key is wrong, expired or revoked: tell the tester and stop.
+- Check it works: `curl -sS "<apiBase>/agent/ping" -H "X-Agent-Key: $BUGS_AGENT_KEY"` must answer `{"ok":true,...}`. A 401 means the key is wrong, expired or revoked: tell the tester to use **Replace** on the app's Agent page (it gives a new key and stops the old one), update `BUGS_AGENT_KEY`, restart Claude Code, and stop.
 - Never write the key in a file, the findings, the result or the chat. Always send it as `-H "X-Agent-Key: $BUGS_AGENT_KEY"` so the shell fills it in.
 
 ## 1. Get the queue
