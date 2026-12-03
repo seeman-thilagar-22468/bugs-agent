@@ -21,11 +21,16 @@ Area: Setup / navigation   Last updated: 2026-12-03 by a verification of ZCRM-11
 - 2026-12-03 crm28auto: the order of the top menus in the normal left panel changed between two sessions (Workqueue moved from second to last) without any action.
 - 2026-12-03 crm28auto: Browser Back and Alt+Left while the panel is open: blocked on the Leads list address without a query string (page, address and edit mode stay, also with an unsaved unpin). Not blocked when the Leads address ends with `?page=1` (appears when Leads is opened a second time in a session): the address changes to Home while the page keeps showing Leads in edit mode; a second Back leaves the page and drops the edit.
 - 2026-12-03 crm28auto: after Cancel, Back works normally.
+- 2026-12-03 crm28auto: Save (tick) works: the pinned menus change at once and the panel closes. A reload shows the saved menu. Saved state is kept after reload.
+- 2026-12-03 crm28auto: Opening Customize Menu always loads the latest saved state from the server. The normal left panel in a second open tab does not update after a save in the first tab until that tab is reloaded.
+- 2026-12-03 crm28auto: two tabs of the same user with the edit panel open in both: the later save overwrites the earlier one with the older copy (a pin done in one tab was lost). No conflict message was shown in either tab.
 
 ## Edge cases to test
 - [x] Back button while editing, with and without a change: blocked on the plain Leads address, not blocked on `?page=1` (2026-12-03 crm28auto)
 - [x] Cancel (X) discards the unsaved unpin (2026-12-03 crm28auto)
-- [ ] Save (tick) and check the left panel after reload, sign out and sign in
+- [x] Save (tick), then reload: kept (2026-12-03 crm28auto). Sign out and sign in: not tested
+- [x] Same user, two tabs, both in edit mode, save one then the other: last save wins, first change lost, no warning (2026-12-03 crm28auto)
+- [ ] Two different users editing at the same time (needs a second account)
 - [ ] Unpin Home (should be locked in the design)
 - [ ] Pin more than 5 menus, and a 6th pin
 - [ ] Drag to reorder, and with the keyboard
@@ -43,6 +48,7 @@ Area: Setup / navigation   Last updated: 2026-12-03 by a verification of ZCRM-11
 | Date | Bug | Instance | Result | What was checked |
 |---|---|---|---|---|
 | 2026-12-03 | ZCRM-1108099 | crm28auto | Reproduced | Browser Back during editing was not blocked on the Leads address with a page parameter |
+| 2026-12-03 | ZCRM-1108102 | crm28auto | Needs human review | Two tabs of one user: later save overwrote the earlier one; other-user case not tested (one account) |
 
 ## Open questions
 - Is the maximum 5 pinned menus or "no limit"? Is Home meant to be locked? Do changes save on the tick only?
