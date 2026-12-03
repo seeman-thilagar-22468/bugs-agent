@@ -64,7 +64,7 @@ Every CRM area and feature, its page, how many bugs were tested and when last. R
 
 | Feature | Page | Bugs tested | Last tested |
 |---|---|---|---|
-| Left panel menu customisation | [left-panel-menu-customisation.md](features/left-panel-menu-customisation.md) | 3 | 2026-12-03 |
+| Left panel menu customisation | [left-panel-menu-customisation.md](features/left-panel-menu-customisation.md) | 4 | 2026-12-03 |
 | Fields and layouts (Modules and Fields) | not explored | 0 | - |
 | Profiles | not explored | 0 | - |
 | Roles and data sharing | not explored | 0 | - |

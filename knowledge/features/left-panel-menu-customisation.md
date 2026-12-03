@@ -23,6 +23,7 @@ Area: Setup / navigation   Last updated: 2026-12-03 by a verification of ZCRM-11
 - 2026-12-03 crm28auto: after Cancel, Back works normally.
 - 2026-12-03 crm28auto: Save (tick) works: the pinned menus change at once and the panel closes. A reload shows the saved menu. Saved state is kept after reload.
 - 2026-12-03 crm28auto: Opening Customize Menu always loads the latest saved state from the server. The normal left panel in a second open tab does not update after a save in the first tab until that tab is reloaded.
+- 2026-12-03 crm28auto: Audit Log (Setup > Security Control > Audit Log, address ends `/settings/auditlog`) shows one line "<user> Updated a App named Zoho CRM" per saved change. Cancel and a save with no change add nothing. The line does not say what changed.
 - 2026-12-03 crm28auto: two tabs of the same user with the edit panel open in both: the later save overwrites the earlier one with the older copy (a pin done in one tab was lost). No conflict message was shown in either tab.
 
 ## Edge cases to test
@@ -31,6 +32,7 @@ Area: Setup / navigation   Last updated: 2026-12-03 by a verification of ZCRM-11
 - [x] Save (tick), then reload: kept (2026-12-03 crm28auto). Sign out and sign in: not tested
 - [x] Same user, two tabs, both in edit mode, save one then the other: last save wins, first change lost, no warning (2026-12-03 crm28auto)
 - [ ] Two different users editing at the same time (needs a second account)
+- [x] Audit Log entry after Save: shown; none after Cancel or a no-change Save (2026-12-03 crm28auto). Drag reorder entry: not tested
 - [ ] Support access user: is Customize Menu shown? (needs a support access sign-in)
 - [ ] Unpin Home (should be locked in the design)
 - [ ] Pin more than 5 menus, and a 6th pin
@@ -51,6 +53,7 @@ Area: Setup / navigation   Last updated: 2026-12-03 by a verification of ZCRM-11
 | 2026-12-03 | ZCRM-1108099 | crm28auto | Reproduced | Browser Back during editing was not blocked on the Leads address with a page parameter |
 | 2026-12-03 | ZCRM-1108102 | crm28auto | Needs human review | Two tabs of one user: later save overwrote the earlier one; other-user case not tested (one account) |
 | 2026-12-03 | ZCRM-1108112 | crm28auto | Could not verify | Support access user needs a separate sign-in that was not available; not tested |
+| 2026-12-03 | ZCRM-1108116 | crm28auto | Fixed | Each saved change shows an update entry for the CRM app in the Audit Log; cancel and no-change save add none |
 
 ## Open questions
 - Is the maximum 5 pinned menus or "no limit"? Is Home meant to be locked? Do changes save on the tick only?
