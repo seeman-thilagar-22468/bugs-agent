@@ -33,6 +33,7 @@ Area: Setup / navigation   Last updated: 2026-12-03 by a verification of ZCRM-11
 - [x] Same user, two tabs, both in edit mode, save one then the other: last save wins, first change lost, no warning (2026-12-03 crm28auto)
 - [ ] Two different users editing at the same time (needs a second account)
 - [x] Audit Log entry after Save: shown; none after Cancel or a no-change Save (2026-12-03 crm28auto). Drag reorder entry: not tested
+- [ ] Intro pop-up on first use of Customize Menu: not seen on an account that had opened it before; check the freeze layer with a fresh user
 - [ ] Support access user: is Customize Menu shown? (needs a support access sign-in)
 - [ ] Unpin Home (should be locked in the design)
 - [ ] Pin more than 5 menus, and a 6th pin
@@ -54,6 +55,8 @@ Area: Setup / navigation   Last updated: 2026-12-03 by a verification of ZCRM-11
 | 2026-12-03 | ZCRM-1108102 | crm28auto | Needs human review | Two tabs of one user: later save overwrote the earlier one; other-user case not tested (one account) |
 | 2026-12-03 | ZCRM-1108112 | crm28auto | Could not verify | Support access user needs a separate sign-in that was not available; not tested |
 | 2026-12-03 | ZCRM-1108116 | crm28auto | Fixed | Each saved change shows an update entry for the CRM app in the Audit Log; cancel and no-change save add none |
+| 2026-12-03 | ZCRM-1109610 | crm28auto | Could not verify | Intro pop-up for the edit menu in the Vibe app: no Vibe app on the account and no intro pop-up seen in the Zoho CRM app |
 
 ## Open questions
+- What is the Vibe app and how is it enabled for an org? It was not in the app switcher or Manage Apps on crm28auto (2026-12-03).
 - Is the maximum 5 pinned menus or "no limit"? Is Home meant to be locked? Do changes save on the tick only?
