@@ -31,6 +31,7 @@ Area: Setup / navigation   Last updated: 2026-12-03 by a verification of ZCRM-11
 - [x] Save (tick), then reload: kept (2026-12-03 crm28auto). Sign out and sign in: not tested
 - [x] Same user, two tabs, both in edit mode, save one then the other: last save wins, first change lost, no warning (2026-12-03 crm28auto)
 - [ ] Two different users editing at the same time (needs a second account)
+- [ ] Support access user: is Customize Menu shown? (needs a support access sign-in)
 - [ ] Unpin Home (should be locked in the design)
 - [ ] Pin more than 5 menus, and a 6th pin
 - [ ] Drag to reorder, and with the keyboard
@@ -49,6 +50,7 @@ Area: Setup / navigation   Last updated: 2026-12-03 by a verification of ZCRM-11
 |---|---|---|---|---|
 | 2026-12-03 | ZCRM-1108099 | crm28auto | Reproduced | Browser Back during editing was not blocked on the Leads address with a page parameter |
 | 2026-12-03 | ZCRM-1108102 | crm28auto | Needs human review | Two tabs of one user: later save overwrote the earlier one; other-user case not tested (one account) |
+| 2026-12-03 | ZCRM-1108112 | crm28auto | Could not verify | Support access user needs a separate sign-in that was not available; not tested |
 
 ## Open questions
 - Is the maximum 5 pinned menus or "no limit"? Is Home meant to be locked? Do changes save on the tick only?
