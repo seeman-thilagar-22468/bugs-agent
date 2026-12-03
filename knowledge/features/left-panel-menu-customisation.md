@@ -1,0 +1,48 @@
+# Left panel menu customisation (Menu Customization)
+
+Area: Setup / navigation   Last updated: 2026-12-03 by a verification of ZCRM-1108099
+
+## What it is and where it lives
+- A mode of the left navigation panel where the user chooses which top menus are pinned, their order, and which are moved out of the fixed list.
+- Entry: a sliders icon ("Customize Menu", tooltip) at the top of the left panel, next to the collapse icon (observed 2026-12-03 crm28auto). It is an icon, not a text link next to the "Zoho CRM" label.
+- The feature is behind a switch: it was not visible on crm28auto until it was enabled by the team on 2026-12-03.
+- The panel replaces the top block of the left panel. The Teamspace part of the sidebar and the main content are dimmed while it is open.
+- Header of the panel: "Menu Customization", a red X (cancel) and a green tick (save).
+
+## How to do it
+1. Open any CRM page and wait until the page has fully loaded (the top menu block can be missing for a few seconds after a fresh load).
+2. Click the sliders icon at the top of the left panel. Two elements share the label "Customize Menu"; click the visible one.
+3. Each row has a drag handle and an X (unpin). Unpinned rows move below a divider and show a "+" to pin them again.
+4. X in the header cancels and discards the change. The tick saves (not tested yet).
+
+## Fields, options and observed behavior
+- 2026-12-03 crm28auto: first open shows 7 pinned rows: Home, Reports, Analytics, My Requests, Agents, MCP, Workqueue. Home has an X and a drag handle (no lock icon seen). No search box and no section titles were visible.
+- 2026-12-03 crm28auto: unpin on Workqueue moved it under a divider with a "+". Cancel restored the normal order.
+- 2026-12-03 crm28auto: the order of the top menus in the normal left panel changed between two sessions (Workqueue moved from second to last) without any action.
+- 2026-12-03 crm28auto: Browser Back and Alt+Left while the panel is open: blocked on the Leads list address without a query string (page, address and edit mode stay, also with an unsaved unpin). Not blocked when the Leads address ends with `?page=1` (appears when Leads is opened a second time in a session): the address changes to Home while the page keeps showing Leads in edit mode; a second Back leaves the page and drops the edit.
+- 2026-12-03 crm28auto: after Cancel, Back works normally.
+
+## Edge cases to test
+- [x] Back button while editing, with and without a change: blocked on the plain Leads address, not blocked on `?page=1` (2026-12-03 crm28auto)
+- [x] Cancel (X) discards the unsaved unpin (2026-12-03 crm28auto)
+- [ ] Save (tick) and check the left panel after reload, sign out and sign in
+- [ ] Unpin Home (should be locked in the design)
+- [ ] Pin more than 5 menus, and a 6th pin
+- [ ] Drag to reorder, and with the keyboard
+- [ ] Search in the unpinned list
+- [ ] Another user in the same org after a save
+- [ ] Back from other modules or Setup pages while editing
+- [ ] Reload or close the tab while editing
+
+## Quirks and pitfalls
+- Right after a fresh load the top menu block of the left panel can be missing for a few seconds. Wait and reload before judging.
+- The unpin X can be clicked by position when the element has no stable label: the first row is near the top of the panel and rows are about 36 px apart (1920 wide window).
+- After sign in the CRM may open the last used app (a kiosk app). Open the Home tab address directly to get the main app.
+
+## Verification history
+| Date | Bug | Instance | Result | What was checked |
+|---|---|---|---|---|
+| 2026-12-03 | ZCRM-1108099 | crm28auto | Reproduced | Browser Back during editing was not blocked on the Leads address with a page parameter |
+
+## Open questions
+- Is the maximum 5 pinned menus or "no limit"? Is Home meant to be locked? Do changes save on the tick only?
