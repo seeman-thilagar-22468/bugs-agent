@@ -21,12 +21,14 @@ Area: Sales   Last updated: 2026-12 from a verification of MODEB-DUMMY-1
 - [ ] Import and API created contacts
 
 ## Quirks and pitfalls
+- 2026-12 crm4auto: a restricted user's left menu can lack Contacts and Accounts entirely (only Leads, Deals, Documents, Campaigns and activities). Check the menu before planning a Contacts test. Different browsers can hold different orgs and users.
 - A bug that says "the Timeline shows the account" is ambiguous: the account is visible on the contact page but not inside the creation entry. Report exactly what is shown.
 
 ## Verification history
 | Date | Bug | Instance | Result | What was checked |
 |---|---|---|---|---|
 | 2026-12 | MODEB-DUMMY-1 | crm8auto | Needs human review | Contact linked to an account; header, Overview and Timeline checked |
+| 2026-12 | MODEB-DUMMY-1 | crm4auto | Could not verify | Chosen browser profile had no Contacts or Accounts modules, so nothing was tested |
 
 ## Open questions
 - Should the creation entry name the account? (a product question for the tester)
