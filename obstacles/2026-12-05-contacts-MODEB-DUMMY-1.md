@@ -11,3 +11,9 @@
 
 ## What would have avoided it
 - A `profiles.local.md` saying which browser holds the admin user for each instance.
+
+## Rerun after the permission was enabled
+- The Accounts and Contacts menu entries and Create Account were still denied until the profile was changed and the page reloaded; the menu only updated after a fresh load of the home page.
+- Pages, lookups and saves took 20 to 40 seconds on crm4auto, so extra cases were skipped.
+- A clicked Create button can be lost while the list is still loading; check the address changed before waiting.
+- Would have helped: a warmed-up profile and a check of Create permission before starting.

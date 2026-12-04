@@ -14,6 +14,8 @@ Area: Sales   Last updated: 2026-12 from a verification of MODEB-DUMMY-1
 - 2026-12 crm8auto: after a Contact was created with this account in Account Name, the account's **Contacts related list showed the contact with a count of 1** (after a reload).
 - 2026-12 crm8auto: the account's **Timeline showed `Contact added - <contact name>`** and `Account Created`.
 
+- 2026-12 crm4auto (restricted user): the Account page shows a Contacts section on Overview and a `Contact added - <contact>` Timeline entry after the contact was created.
+
 ## Edge cases to test
 - [ ] Change the contact's account to another account: is it removed from the first account's list, what does each Timeline show?
 - [ ] Clear the contact's account
@@ -21,6 +23,7 @@ Area: Sales   Last updated: 2026-12 from a verification of MODEB-DUMMY-1
 - [ ] Several contacts on one account (count and order)
 
 ## Quirks and pitfalls
+- crm4auto pages and saves can take 20 to 40 seconds; wait for the record URL to change before saving again (avoids duplicates).
 - Check the related list count after a reload, not before.
 
 ## Verification history

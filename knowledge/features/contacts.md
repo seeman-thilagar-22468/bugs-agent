@@ -14,6 +14,9 @@ Area: Sales   Last updated: 2026-12 from a verification of MODEB-DUMMY-1
 - 2026-12 crm8auto: a contact with an account shows both in the header as `<contact> - <account>` and in Account Name on the Overview tab.
 - 2026-12 crm8auto: the contact's Timeline shows `Contact Created by <user>`. That entry text **does not contain the account name**.
 
+## Observed again (2026-12 crm4auto, restricted user)
+- A contact created with an account shows `<contact> - <account>` in the header. Its Timeline shows only `Contact Created by <user>`, no account name. Same as on crm8auto.
+
 ## Edge cases to test
 - [ ] Edit the contact to change or clear the account
 - [ ] Contact without an account
@@ -29,6 +32,7 @@ Area: Sales   Last updated: 2026-12 from a verification of MODEB-DUMMY-1
 |---|---|---|---|---|
 | 2026-12 | MODEB-DUMMY-1 | crm8auto | Needs human review | Contact linked to an account; header, Overview and Timeline checked |
 | 2026-12 | MODEB-DUMMY-1 | crm4auto | Could not verify | Chosen browser profile had no Contacts or Accounts modules, so nothing was tested |
+| 2026-12 | MODEB-DUMMY-1 | crm4auto | Needs human review | Rerun after permissions were enabled; account lists the contact, contact Timeline entry does not name the account |
 
 ## Open questions
 - Should the creation entry name the account? (a product question for the tester)
