@@ -31,7 +31,7 @@ Every CRM area and feature, its page, how many bugs were tested and when last. R
 | Sales Orders | not explored | 0 | - |
 | Purchase Orders | not explored | 0 | - |
 | Invoices | not explored | 0 | - |
-| Vendors | not explored | 0 | - |
+| Vendors | covered in [hipaa-compliance.md](features/hipaa-compliance.md) | 1 | 2026-12 |
 | Price Books | not explored | 0 | - |
 
 ## Record pages (all modules)
