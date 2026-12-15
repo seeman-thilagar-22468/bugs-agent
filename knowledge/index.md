@@ -53,6 +53,7 @@ Every CRM area and feature, its page, how many bugs were tested and when last. R
 | Feature | Page | Bugs tested | Last tested |
 |---|---|---|---|
 | Calendar Booking (appointments) | [calendar-booking.md](features/calendar-booking.md) | 1 | 2026-12-15 |
+| Storage (Setup) | [storage.md](features/storage.md) | 1 | 2026-12-15 |
 | Workflow Rules | [workflow-rules.md](features/workflow-rules.md) | 1 | 2026-12-01 |
 | Blueprint | not explored | 0 | - |
 | Approval processes | not explored | 0 | - |
