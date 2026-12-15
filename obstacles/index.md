@@ -8,3 +8,4 @@
 | 2026-12-15 | ZCRM-1101965 | Storage | Could not see the feature flag named in the root cause |
 | 2026-12-15 | ZCRM-1088999 | Bundles | API-only bug; response not checkable in the UI |
 | 2026-12-15 | ZCRM-1101908 | Custom views and filters | Test group matched all records; no mismatch could show |
+| 2026-12-15 | ZCRM-1080086 | Custom views and filters (sorting) | Baseline site returned 502; too many field types and views to cover |
