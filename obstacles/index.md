@@ -6,3 +6,4 @@
 | 2026-12-15 | ZCRM-1110410 | HIPAA | No profile list; baseline address was the same org |
 | 2026-12-15 | ZCRM-1104332 | Calendar Booking | Booking wizard step 2 did not load (404 on page scripts) |
 | 2026-12-15 | ZCRM-1101965 | Storage | Could not see the feature flag named in the root cause |
+| 2026-12-15 | ZCRM-1088999 | Bundles | API-only bug; response not checkable in the UI |
