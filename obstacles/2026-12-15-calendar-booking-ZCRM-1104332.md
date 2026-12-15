@@ -11,3 +11,9 @@
 
 ## What would have avoided it
 - A test org with a working booking form already created, or a note when the wizard scripts are not deployed on the instance.
+
+## Rerun after the Appointments module appeared
+- Needed a Service and a Contact first. The typed Service search found nothing; the lookup window worked.
+- The required Service Provider field stayed empty (users call with ids=undefined returned 400), so no appointment could be saved.
+- A page leave prompt (unsaved form) blocked the next address once; it needed to be accepted.
+- Would have helped: an existing Service and Appointment in the org.
