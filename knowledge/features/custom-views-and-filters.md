@@ -1,6 +1,6 @@
 # Custom views and filters (Leads list)
 
-Last updated: 2026-12-15
+Last updated: 2026-12-17
 
 ## How to do it
 - Leads list: click Filter (left panel opens). Tick a field under "Filter By Fields", pick an operator, pick a value, click Apply Filter.
@@ -17,13 +17,17 @@ Last updated: 2026-12-15
 - Toolbar Sort button opens "Sort By": pick a field, pick Ascending or Descending, Apply. The sort is saved for the view and survives a reload. The address gets sort_by and sort_order.
 - 2026-12-15 crm18auto: sorted Contacts by Owner (user), Last Name (text) and Leads by Custom Currency (number), both orders: all correct. Blank values come first in ascending order.
 - Typing sort_order in the address does not override a saved sort. Applying the same order that is already in the address may not redraw the list until reload.
-- crm.localzoho.com returned a 502 page on 2026-12-15, so no baseline was possible.
+- crm.localzoho.com returned a 502 page on 2026-12-15, so no baseline was possible. On 2026-12-17 it opened the same org and the same saved view as crm18auto, so a baseline shows the same data and the same sort.
+- 2026-12-17 crm18auto Leads: Company (text) descending, Created Time (date-time) both orders and Lead Status (picklist) descending were all in the right order. Blank values come first in both orders.
+- Sort field list has about 50 fields; the list search box finds a field. Custom Date sort could not be judged because the values were blank.
+- A field that is not a list column must be added first (table settings icon > Manage Columns). Saving Manage Columns clears the active sort.
 
 ## Edge cases
 - [x] Lead Owner belongs to group 1 (matched all records), save, remove: counts matched
 - [x] A group that matches only some records (Contacts): counts matched
 - [ ] Custom user lookup field with belongs to group
-- [ ] Sort date, picklist, multi-select, lookup fields; sort in kanban/sheet/split views; sort across pages; sort with a filter
+- [x] Created Time and Lead Status sort: correct
+- [ ] Sort Custom Date with real values, multi-select, lookup fields; sort in kanban/sheet/split views; sort across pages; sort with a filter
 - [ ] Same steps on crm.localzoho.com (opens the same org for this profile)
 
 ## Quirks
@@ -35,3 +39,4 @@ Last updated: 2026-12-15
 | 2026-12-15 | ZCRM-1101908 | crm18auto | Needs human review | Main case showed no mismatch; group matched every record so it was weak |
 | 2026-12-15 | ZCRM-1101908 | crm18auto | Needs human review | Contacts rerun with none, all and partial group: no mismatch, bug not reproduced |
 | 2026-12-15 | ZCRM-1080086 | crm18auto | Needs human review | Sort by user, text and currency fields worked in both orders; many field types and views untested |
+| 2026-12-17 | ZCRM-1080086 | crm18auto | Needs human review | Date-time, text and picklist sorts correct in Leads; blanks first in both orders; many types and views untested |

@@ -43,7 +43,7 @@ Every CRM area and feature, its page, how many bugs were tested and when last. R
 | Tags | not explored | 0 | - |
 | Related lists and attachments | not explored | 0 | - |
 | Mass actions (update, delete, transfer, mass email) | not explored | 0 | - |
-| Custom views and filters | [page](features/custom-views-and-filters.md) | 2 | 2026-12-15 |
+| Custom views and filters | [page](features/custom-views-and-filters.md) | 3 | 2026-12-17 |
 | Import and export | not explored | 0 | - |
 | Search and global search | not explored | 0 | - |
 | Convert Lead | not explored | 0 | - |
