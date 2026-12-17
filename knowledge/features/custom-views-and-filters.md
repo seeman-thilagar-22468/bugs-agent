@@ -28,6 +28,14 @@ Last updated: 2026-12-17
 - 2026-12-17 crm18auto Contacts (314 records): Created Time asc and desc and Lead Source (picklist) desc were in the right order; blanks come first in desc.
 - A field that is not a list column must be added first (table settings icon > Manage Columns). Saving Manage Columns clears the active sort.
 
+## View types and letter filter (coverage cases TC01, TC09, 2026-12-17 crm18auto)
+- Letter filter: in the Leads list, open the "All" drop-down above the Last Name column. Pick a letter. The address gets `search_letter` and `search_field`. Only records with that first letter show. Pick All to reset. Worked on a 71-record view.
+- Kanban icon (2nd) opens an existing kanban without error. Cards stay in an empty column when the grouping field has no values.
+- Timeline icon (5th) opens "Create Timeline View" the first time. Pick a Start Date and an End Date (date or date-time fields), then Create. With Created Time and Modified Time the timeline loaded and showed all 71 records.
+- Split view icon (6th) opens a "create split view" page first. Not configured in this run.
+- Territory letter filter is not testable when Territory Management is off (no "All Territories" drop-down).
+- Awaiting Leads (Leads > Actions) shows counters per queue and a Blocked tab with User Blocked and System Blocked. Drafts pages show "No records available" when empty.
+
 ## Edge cases
 - [x] Lead Owner belongs to group 1 (matched all records), save, remove: counts matched
 - [x] A group that matches only some records (Contacts): counts matched
@@ -47,3 +55,4 @@ Last updated: 2026-12-17
 | 2026-12-15 | ZCRM-1080086 | crm18auto | Needs human review | Sort by user, text and currency fields worked in both orders; many field types and views untested |
 | 2026-12-17 | ZCRM-1080086 | crm18auto | Needs human review | Date-time, text and picklist sorts correct in Leads; blanks first in both orders; many types and views untested |
 | 2026-12-17 | ZCRM-1080086 | crm18auto | Needs human review | Contacts rerun: date-time and picklist sorts correct; other types and views untested |
+| 2026-12-17 | coverage TC01-TC10 | crm18auto | Partly run | Letter filter, Awaiting Leads, Drafts, timeline and kanban views, campaign type worked; API, two-user and territory steps not run |
