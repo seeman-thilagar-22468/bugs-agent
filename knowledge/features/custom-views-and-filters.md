@@ -20,6 +20,7 @@ Last updated: 2026-12-17
 - crm.localzoho.com returned a 502 page on 2026-12-15, so no baseline was possible. On 2026-12-17 it opened the same org and the same saved view as crm18auto, so a baseline shows the same data and the same sort.
 - 2026-12-17 crm18auto Leads: Company (text) descending, Created Time (date-time) both orders and Lead Status (picklist) descending were all in the right order. Blank values come first in both orders.
 - Sort field list has about 50 fields; the list search box finds a field. Custom Date sort could not be judged because the values were blank.
+- 2026-12-17 crm18auto Contacts (314 records): Created Time asc and desc and Lead Source (picklist) desc were in the right order; blanks come first in desc.
 - A field that is not a list column must be added first (table settings icon > Manage Columns). Saving Manage Columns clears the active sort.
 
 ## Edge cases
@@ -40,3 +41,4 @@ Last updated: 2026-12-17
 | 2026-12-15 | ZCRM-1101908 | crm18auto | Needs human review | Contacts rerun with none, all and partial group: no mismatch, bug not reproduced |
 | 2026-12-15 | ZCRM-1080086 | crm18auto | Needs human review | Sort by user, text and currency fields worked in both orders; many field types and views untested |
 | 2026-12-17 | ZCRM-1080086 | crm18auto | Needs human review | Date-time, text and picklist sorts correct in Leads; blanks first in both orders; many types and views untested |
+| 2026-12-17 | ZCRM-1080086 | crm18auto | Needs human review | Contacts rerun: date-time and picklist sorts correct; other types and views untested |
