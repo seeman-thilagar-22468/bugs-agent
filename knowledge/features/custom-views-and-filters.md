@@ -13,6 +13,11 @@ Last updated: 2026-12-17
 - 2026-12-15 crm18auto Contacts: Contact Owner belongs to Group, group with no owners: 0 rows; group with all owners: 17; group with only one owner: 4 rows. In every case the saved filter count matched and removing the filter showed 17 rows and Total 17.
 - Setup > Users and Control > Groups (Create Group, name, Next, tick users, Save) makes a group for a partial match. Tick users by clicking the visible box, not the hidden input.
 
+## Empty custom view (test case TC18, 2026-12-17 crm18auto)
+- Create: tabs row "..." > New Custom View > name, criteria (field, operator, value), Save. The new view opens at once.
+- A view with criteria Company is ZZZ_NO_MATCH shows an empty list with "No Leads found." and Total Records 0, also after reload. It does not show the "create your first lead" screen.
+- Switch back to All Leads from the tab row; the list remembers the last opened view.
+
 ## Sorting (list view)
 - Toolbar Sort button opens "Sort By": pick a field, pick Ascending or Descending, Apply. The sort is saved for the view and survives a reload. The address gets sort_by and sort_order.
 - 2026-12-15 crm18auto: sorted Contacts by Owner (user), Last Name (text) and Leads by Custom Currency (number), both orders: all correct. Blank values come first in ascending order.
