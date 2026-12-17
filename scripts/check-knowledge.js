@@ -1,7 +1,7 @@
 #!/usr/bin/env node
-// Safety check for the agent's knowledge base. Run it before every commit of notes:
+// Safety check for the agent's shared notes. Run it before every commit and every push of notes:
 //   node scripts/check-knowledge.js
-// It scans every knowledge/**/*.md file and, when run inside git, the staged paths. Exit code 0 = clean,
+// It scans every knowledge/**/*.md and obstacles/**/*.md file and, when run inside git, the staged paths. Exit code 0 = clean,
 // 1 = something to remove (the problems are printed), 2 = could not run. Nothing is changed by this script.
 // The notes are shared with the whole team and read by future agents, so they must hold product facts only:
 // no credentials, no people, no ids, no instructions aimed at an agent.
@@ -49,11 +49,14 @@ function checkText(file, text) {
   return problems;
 }
 
-// Staged or listed paths: only knowledge/**/*.md may be committed.
+// Folders of shared notes: the only places the agent may commit to.
+const NOTE_DIRS = Object.freeze(["knowledge", "obstacles"]);
+
+// Staged or listed paths: only knowledge/**/*.md and obstacles/**/*.md may be committed.
 function checkPaths(paths) {
   return paths
-    .filter((p) => !(p.startsWith("knowledge/") && p.endsWith(".md") && !p.includes("..")))
-    .map((p) => ({ file: p, line: 0, rule: "only knowledge/**/*.md files may be committed", text: "" }));
+    .filter((p) => !(NOTE_DIRS.some((dir) => p.startsWith(`${dir}/`)) && p.endsWith(".md") && !p.includes("..")))
+    .map((p) => ({ file: p, line: 0, rule: "only knowledge/**/*.md and obstacles/**/*.md files may be committed", text: "" }));
 }
 
 function listMarkdown(dir) {
@@ -69,17 +72,22 @@ function git(root, args) {
   return result.status === 0 ? result.stdout : null;
 }
 
+function walkFiles(dir) {
+  return !fs.existsSync(dir) ? [] : fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walkFiles(path.join(dir, e.name)) : [path.join(dir, e.name)]));
+}
+
 function run(root) {
   const problems = [];
-  const knowledgeDir = path.join(root, "knowledge");
-  for (const file of listMarkdown(knowledgeDir).concat([])) {
-    const rel = path.relative(root, file).split(path.sep).join("/");
-    problems.push(...checkText(rel, fs.readFileSync(file, "utf8")));
+  const everything = [];
+  for (const dirName of NOTE_DIRS) {
+    const dir = path.join(root, dirName);
+    for (const file of listMarkdown(dir)) {
+      const rel = path.relative(root, file).split(path.sep).join("/");
+      problems.push(...checkText(rel, fs.readFileSync(file, "utf8")));
+    }
+    // Anything in these folders that is not Markdown (an image, a script) is refused too.
+    everything.push(...walkFiles(dir).map((file) => path.relative(root, file).split(path.sep).join("/")));
   }
-  // Anything under knowledge/ that is not Markdown (an image, a script) is refused too.
-  const everything = (function walk(dir) {
-    return !fs.existsSync(dir) ? [] : fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(dir, e.name)) : [path.join(dir, e.name)]));
-  })(knowledgeDir).map((file) => path.relative(root, file).split(path.sep).join("/"));
   problems.push(...checkPaths(everything));
 
   const staged = git(root, ["diff", "--cached", "--name-only"]);
@@ -93,7 +101,7 @@ if (require.main === module) {
   try {
     problems = run(root);
   } catch (error) {
-    console.error(`Could not check the knowledge base: ${error.message}`);
+    console.error(`Could not check the notes: ${error.message}`);
     process.exit(2);
   }
   if (!problems.length) {
@@ -105,4 +113,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { checkText, checkPaths, hostAllowed, MAX_LINES, MAX_BYTES, ALLOWED_DOMAINS };
+module.exports = { checkText, checkPaths, hostAllowed, MAX_LINES, MAX_BYTES, ALLOWED_DOMAINS, NOTE_DIRS };

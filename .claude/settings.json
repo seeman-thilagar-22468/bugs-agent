@@ -2,10 +2,6 @@
   "enableAllProjectMcpServers": true,
   "permissions": {
     "allow": [
-      "mcp__qa-agent-1",
-      "mcp__qa-agent-2",
-      "mcp__qa-agent-3",
-      "Bash(node scripts/browser.js *)",
       "Bash(mkdir -p ~/.cache/bugs-agent/shots)",
       "Bash(rm ~/.cache/bugs-agent/shots/*)",
       "Bash(rm ~/.cache/bugs-agent/findings.txt)",
@@ -14,10 +10,16 @@
       "Edit(~/.cache/bugs-agent/**)",
       "Bash(curl -sS *catalystserverless.in*)",
       "Write(knowledge/**)",
+      "Write(obstacles/**)",
+      "Write(profiles.local.md)",
+      "Edit(profiles.local.md)",
+      "Read(profiles.local.md)",
       "Edit(knowledge/**)",
+      "Edit(obstacles/**)",
       "Read(knowledge/**)",
+      "Read(obstacles/**)",
       "Bash(git pull --rebase --autostash)",
-      "Bash(git add knowledge)",
+      "Bash(git add knowledge obstacles)",
       "Bash(git commit -m *)",
       "Bash(git push)",
       "Bash(git status*)",
@@ -25,7 +27,8 @@
       "Bash(git log*)",
       "Bash(git rebase --abort)",
       "Bash(node scripts/check-knowledge.js)",
-      "Bash(GIT_EDITOR=true git rebase --continue)"
+      "Bash(GIT_EDITOR=true git rebase --continue)",
+      "mcp__playwright-*"
     ],
     "deny": [
       "Read(**/.env*)",
@@ -39,7 +42,9 @@
       "Bash(git push * --force*)",
       "Bash(git reset --hard*)",
       "Bash(git add -A*)",
-      "Bash(git add .*)"
+      "Bash(git add .*)",
+      "mcp__playwright-*__browser_evaluate",
+      "mcp__playwright-*__browser_run_code_unsafe"
     ]
   }
 }

@@ -5,3 +5,4 @@
 node_modules
 .claude/settings.local.json
 findings*.txt
+profiles.local.md

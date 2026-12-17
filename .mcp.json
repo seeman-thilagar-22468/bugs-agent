@@ -1,43 +1,16 @@
 {
   "mcpServers": {
-    "qa-agent-1": {
+    "user1": {
       "command": "npx",
-      "args": [
-        "-y",
-        "@playwright/mcp@latest",
-        "--browser",
-        "chrome",
-        "--cdp-endpoint",
-        "http://127.0.0.1:9333",
-        "--output-dir",
-        "${HOME}/.cache/bugs-agent/shots"
-      ]
+      "args": ["@playwright/mcp@latest", "--cdp-endpoint", "http://localhost:9222"]
     },
-    "qa-agent-2": {
+    "user2": {
       "command": "npx",
-      "args": [
-        "-y",
-        "@playwright/mcp@latest",
-        "--browser",
-        "chrome",
-        "--cdp-endpoint",
-        "http://127.0.0.1:9334",
-        "--output-dir",
-        "${HOME}/.cache/bugs-agent/shots"
-      ]
+      "args": ["@playwright/mcp@latest", "--cdp-endpoint", "http://localhost:9223"]
     },
-    "qa-agent-3": {
+    "user3": {
       "command": "npx",
-      "args": [
-        "-y",
-        "@playwright/mcp@latest",
-        "--browser",
-        "chrome",
-        "--cdp-endpoint",
-        "http://127.0.0.1:9335",
-        "--output-dir",
-        "${HOME}/.cache/bugs-agent/shots"
-      ]
+      "args": ["@playwright/mcp@latest", "--cdp-endpoint", "http://localhost:9224"]
     }
   }
 }
