@@ -36,6 +36,10 @@ Last updated: 2026-12-17
 - Territory letter filter is not testable when Territory Management is off (no "All Territories" drop-down).
 - Awaiting Leads (Leads > Actions) shows counters per queue and a Blocked tab with User Blocked and System Blocked. Drafts pages show "No records available" when empty.
 
+- Split view (coverage case TC31, 2026-12-17 crm18auto): the 6th view icon opens "Create Split View" (Name, Picklist/User or Criteria, Split By field, Share with). Saving with Split By Lead Source opened the split page with up to 10 splits, "Records Per Split" 10 and a toast "Split View created successfully". Sorting inside one split was not finished (screenshots timed out on the long page).
+- Detail page with File Upload and Image Upload values (TC20, TC27, 2026-12-17): Leads already had "Custom File Upload" and "Custom Image Upload" fields in the Custom Section. In Create Lead, "Choose file" > "Upload File" > click the drop area > pick a file > Attach. "Upload Image" > Browse > Attach. The saved Lead detail page showed the file tile (name, size) and the image. Works without error.
+- Appointments module and a Products Tax filter were not available in this org (no Appointments in the menu, only 3 Products, no tax data), so TC31 step 3 and TC34 step 2 could not be run.
+
 ## Edge cases
 - [x] Lead Owner belongs to group 1 (matched all records), save, remove: counts matched
 - [x] A group that matches only some records (Contacts): counts matched
@@ -56,3 +60,4 @@ Last updated: 2026-12-17
 | 2026-12-17 | ZCRM-1080086 | crm18auto | Needs human review | Date-time, text and picklist sorts correct in Leads; blanks first in both orders; many types and views untested |
 | 2026-12-17 | ZCRM-1080086 | crm18auto | Needs human review | Contacts rerun: date-time and picklist sorts correct; other types and views untested |
 | 2026-12-17 | coverage TC01-TC10 | crm18auto | Partly run | Letter filter, Awaiting Leads, Drafts, timeline and kanban views, campaign type worked; API, two-user and territory steps not run |
+| 2026-12-17 | coverage TC11-TC38 | crm18auto | Partly run | File and image upload detail page passed; split view created; API, territory, GDPR, two-user and developer cases not run |
